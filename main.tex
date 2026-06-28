@@ -1,0 +1,380 @@
+\documentclass[twoside,twocolumn,10pt]{article}
+
+% -----------------------------
+% Packages
+% -----------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathptmx}      % Times-like text + math (substitui newtxtext, ausente)
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{balance}
+\usepackage[font=footnotesize,labelfont=bf,justification=raggedright,format=plain]{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+% -----------------------------
+% Custom Column Types
+% -----------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% -----------------------------
+% Caption Formatting
+% -----------------------------
+\captionsetup[table]{labelsep=period, justification=raggedright}
+\captionsetup[figure]{labelsep=period, justification=raggedright}
+
+% -----------------------------
+% Page Geometry
+% -----------------------------
+\geometry{
+    a4paper,
+    left=0.8in,
+    right=0.8in,
+    top=1in,
+    bottom=1in
+}
+
+\setlength{\columnsep}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\frenchspacing
+
+% -----------------------------
+% Header / Footer Style
+% -----------------------------
+\setcounter{page}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small Dos algoritmos clássicos às redes neurais em grafos}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% -----------------------------
+% First Page Style
+% -----------------------------
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[LO]{\small Artigo Original}
+  \fancyhead[RO]{\small Análise Estrutural de Redes Complexas}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% -----------------------------
+% Title / Author
+% -----------------------------
+\title{\fontsize{16}{20}\selectfont\textbf{Dos algoritmos clássicos às redes neurais em grafos: limites e fronteiras na análise estrutural de redes complexas}}
+
+\author{
+    \fontsize{12}{14}\selectfont
+    Autor 1\textsuperscript{1*}, Autor 2\textsuperscript{2}\\[1ex]
+    \fontsize{10}{12}\selectfont
+    \textsuperscript{1}Departamento, Universidade, Cidade, País \\
+    \textsuperscript{2}Departamento, Universidade, Cidade, País
+}
+
+\date{}
+
+% -----------------------------
+% Section Formatting
+% -----------------------------
+\titleformat{\section}{\normalsize\bfseries\uppercase}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\flushleft}{\thesubsection.}{1em}{}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+
+\vspace{-0.7cm}
+\noindent
+\raggedright
+{\fontsize{11}{13}\selectfont Artigo Original}
+\hfill
+{\fontsize{11}{13}\selectfont\footnotesize https://doi.org/xx.xxxx/xxxx}
+
+\vspace{-0.2cm}
+
+\maketitle
+\thispagestyle{firstpage}
+
+\section*{\hspace{-1.5mm}Abstract}
+\fontsize{10}{12}\selectfont
+\justifying
+\noindent
+Classical structural analysis of networks has been shaped by two families of methods: centrality and community detection. This paper defends a precise thesis: these methods face three fundamental limits (resolution, computational complexity, and dynamism) and contemporary research progresses by addressing one limit at a time. Our analytical route is deliberately argumentative rather than encyclopedic. We reconstruct the causal lineage Girvan--Newman $\rightarrow$ Louvain $\rightarrow$ Leiden to show that each method emerged as a correction of a measurable defect in its predecessor, while centrality measures reveal a parallel complexity barrier culminating in exact betweenness computation. We then connect current research fronts (multiscale objectives, shortest-path sampling with probabilistic guarantees, and graph neural networks) to those limits. The contribution is a unified explanatory framework showing that the transition from classical to neural methods is not a rupture, but a sequence of constrained responses to structural bottlenecks.
+
+\vspace{0.2cm}
+\noindent\textbf{Keywords:}
+complex networks; centrality; community detection; modularity; graph neural networks.
+
+\vspace{0.4cm}
+
+\section*{\hspace{-1.5mm}Resumo}
+\fontsize{10}{12}\selectfont
+\justifying
+\noindent
+A análise estrutural clássica de redes foi moldada por duas famílias de métodos: centralidade e detecção de comunidades. Este artigo defende uma tese precisa: tais métodos enfrentam três limites fundamentais (resolução, complexidade computacional e dinamismo) e a pesquisa contemporânea avança ao responder a cada um deles. A abordagem é argumentativa, não enciclopédica. Reconstrói-se a linhagem causal Girvan--Newman $\rightarrow$ Louvain $\rightarrow$ Leiden para mostrar que cada algoritmo surge como correção de uma falha mensurável do anterior, enquanto as métricas de centralidade revelam, em paralelo, uma barreira de complexidade cujo ponto crítico é a \textit{betweenness} exata. Em seguida, conectam-se as fronteiras atuais (objetivos multiescala, amostragem de caminhos mínimos com garantias probabilísticas e redes neurais em grafos) a esses limites. A contribuição central é um quadro unificador em que a transição do clássico ao neural não é ruptura, mas resposta historicamente orientada a gargalos estruturais.
+
+\vspace{0.2cm}
+\noindent\textbf{Palavras-chave:}
+redes complexas; centralidade; detecção de comunidades; modularidade; redes neurais em grafos.
+
+\vspace{0.8cm}
+\end{@twocolumnfalse}
+]
+
+% -----------------------------
+% Main Text
+% -----------------------------
+\section{Introdução}
+
+Redes complexas são hoje a linguagem matemática de sistemas tão diversos quanto a infraestrutura da Internet, redes sociais \textit{online}, interações entre proteínas, cadeias financeiras e sistemas de mobilidade. Essa ubiquidade não decorre apenas da conveniência de representar entidades por vértices e relações por arestas; decorre do fato de que propriedades estruturais como caudas pesadas de grau, alto coeficiente de agrupamento e curtas distâncias geodésicas influenciam difusão, robustez, coordenação e risco sistêmico. Os marcos de Watts--Strogatz e Barabási--Albert tornaram isso empiricamente visível, enquanto Newman e Girvan consolidaram a detecção de comunidades como problema central da ciência de redes. Já Fortunato mostrou que o próprio sucesso desses métodos expôs suas fragilidades fundamentais~\cite{ref1,ref2,ref3,ref8,ref10}.
+
+A questão de pesquisa que organiza este artigo é a seguinte: até que ponto os métodos clássicos de análise estrutural resistem aos limites de resolução, complexidade e dinamismo, e como a pesquisa atual os supera? A tese defendida é que esses três limites não são obstáculos periféricos, mas fronteiras constitutivas da área. O limite de complexidade emerge quando métricas estruturalmente informativas, como \textit{betweenness}, tornam-se proibitivas em larga escala; o limite de resolução surge quando funções objetivo globais, como modularidade, apagam comunidades pequenas ou misturam escalas; e o limite de dinamismo aparece quando grafos deixam de ser estáticos e passam a carregar atributos, tempo e semântica relacional, exigindo modelos além da topologia nua~\cite{ref6,ref8,ref9,ref11,ref14,ref15}.
+
+As contribuições do trabalho são três:
+\begin{itemize}
+\item propor uma narrativa unificadora dos três limites, mostrando que centralidade, modularidade e GNNs respondem a problemas distintos, mas conectados;
+\item reconstruir a sequência Girvan--Newman $\rightarrow$ Louvain $\rightarrow$ Leiden como uma cadeia de correções causais, em que cada algoritmo responde a uma falha mensurável do anterior;
+\item sustentar que a fronteira atual não abandona o legado clássico, mas o reformula: usa amostragem para conter complexidade, objetivos multiescala para enfrentar resolução e aprendizagem profunda para incorporar atributos e dinâmica.
+\end{itemize}
+
+As próximas seções formalizam a base matemática mínima, analisam o limite de complexidade via centralidade, reconstroem a linhagem dos algoritmos de comunidades e, por fim, resolvem a tese à luz das frentes contemporâneas.
+
+\section{Fundamentação teórica}
+
+Seja $G=(V,E)$ um grafo com conjunto de vértices $V$ e conjunto de arestas $E$, onde $N=|V|$ e $m=|E|$. Em grafos dirigidos, cada aresta $e=(u,v)$ tem orientação; em grafos não dirigidos, $e=\{u,v\}$. Em grafos ponderados, cada aresta recebe peso $w_{uv}\in\mathbb{R}_{+}$. A matriz de adjacência é $A=[a_{ij}]$, com $a_{ij}=w_{ij}$ se existe aresta entre $i$ e $j$, e $0$ caso contrário. A matriz diagonal de graus é $D=\mathrm{diag}(k_1,\dots,k_N)$, onde $k_i=\sum_j a_{ij}$. O Laplaciano combinatório é $L=D-A$. Esses objetos são suficientes para expressar a maior parte das métricas estruturais discutidas neste artigo. Mais importante, eles também revelam o ponto central da tese: limites metodológicos não surgem no vazio, mas na tensão entre a topologia codificada por $A$, as escalas codificadas por $D$ e a geometria espectral induzida por $L$~\cite{ref10}.
+
+\begin{table}[htbp]
+\centering
+\caption{Modelos canônicos de redes e suas propriedades estruturais.}
+\label{tab:modelos}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{L{1.5cm} L{2.0cm} L{1.0cm} L{1.7cm}}
+\toprule
+\textbf{Modelo} & \textbf{$P(k)$} & \textbf{Clust.} & \textbf{Cam.\ médio} \\
+\midrule
+Erdős--Rényi & binomial/Poisson & baixo & $\Theta(\log N)$ \\
+Watts--Strogatz & estreita em torno de $\langle k\rangle$ & alto & curto \\
+Barabási--Albert & $P(k)\sim k^{-\gamma}$ & moderado & curto \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A utilidade dessa tabela não é taxonômica, mas argumentativa. Se uma métrica ou algoritmo tem bom desempenho apenas em topologias homogêneas, ele não ``entende'' redes complexas; apenas se adapta a um regime favorável. O modelo Erdős--Rényi fornece um fundo aleatório de baixa heterogeneidade. Watts--Strogatz introduz a coexistência de alto agrupamento e curtas distâncias, essencial para a intuição \textit{small-world}. Barabási--Albert mostra que \textit{hubs} não são exceções, mas consequência natural de crescimento com ligação preferencial, gerando $P(k)\sim k^{-\gamma}$. Logo, qualquer avaliação séria de centralidade e detecção de comunidades precisa ser sensível a heterogeneidade, escala e esparsidade, exatamente os eixos em que os limites de complexidade e resolução se manifestam~\cite{ref1,ref2,ref10}.
+
+\section{Centralidade e limite de complexidade}
+
+A centralidade tenta responder quem importa estruturalmente em uma rede. Mas essa pergunta, aparentemente conceitual, se transforma rapidamente em uma pergunta algorítmica: quanto custa medir ``importância'' quando $N$ e $m$ são muito grandes? O ponto deste artigo não é listar métricas; é mostrar que, quanto mais rica a noção de importância, maior tende a ser o custo computacional. A história da centralidade, portanto, já antecipa o primeiro pilar da tese: a análise estrutural clássica encontra um limite duro de complexidade justamente nos índices mais informativos~\cite{ref6,ref7,ref10}.
+
+\textit{Degree centrality.} Para um vértice $v\in V$, a centralidade de grau é definida por
+\begin{equation}
+C_D(v)=\frac{\deg(v)}{N-1}.
+\end{equation}
+Aqui, $\deg(v)$ denota o grau de $v$, isto é, o número de vizinhos em grafos não dirigidos ou, em variantes dirigidas, grau de entrada e saída. Computá-la para todos os vértices requer apenas uma passagem pelas arestas, portanto $O(m)$. Sua interpretação é local: mede exposição imediata a conexões, sendo útil para identificar \textit{hubs}, mas incapaz de distinguir influência local de mediação global~\cite{ref10}.
+
+\textit{Closeness centrality.} Em grafos possivelmente desconexos, a variante de Wasserman--Faust corrige o fato de que distâncias infinitas inviabilizam a definição ingênua. Se $R_v\subseteq V$ é o conjunto de vértices alcançáveis a partir de $v$, então
+\begin{equation}
+C_{WF}(v)=\frac{|R_v|-1}{N-1}\cdot \frac{|R_v|-1}{\sum_{u\in R_v\setminus\{v\}} d(u,v)},
+\end{equation}
+onde $d(u,v)$ é a distância geodésica entre $u$ e $v$. Em grafos não ponderados, a computação exata para todos os vértices custa $O(Nm)$, pois exige uma busca em largura a partir de cada fonte; em grafos ponderados, o custo cresce com o uso repetido de Dijkstra. A interpretação é global, mas centrada em eficiência de acesso: vértices com alta \textit{closeness} ``chegam rápido'' ao restante da rede alcançável.
+
+\textit{Betweenness centrality.} A métrica mais alinhada à noção de intermediação é
+\begin{equation}
+C_B(v)=\sum_{\substack{s,t\in V\\ s\neq v\neq t}} \frac{\sigma_{st}(v)}{\sigma_{st}},
+\end{equation}
+em que $\sigma_{st}$ é o número de caminhos mínimos entre $s$ e $t$, e $\sigma_{st}(v)$ é a quantidade desses caminhos que passam por $v$. O algoritmo de Brandes reduz drasticamente o custo em relação ao cálculo ingênuo, mas ainda requer $O(Nm)$ em grafos não ponderados e $O(Nm+N^2\log N)$ em grafos ponderados. A interpretação é estruturalmente forte: um vértice tem alta \textit{betweenness} quando controla gargalos de fluxo geodésico, funcionando como ponte entre regiões da rede~\cite{ref6}.
+
+\textit{PageRank.} Para grafos dirigidos, especialmente hipergrafos de navegação e citação, a importância pode ser definida recursivamente. Seja $\mathbf{P}$ a matriz de transição obtida de $A$, $\mathbf{e}$ o vetor de uns e $\alpha\in(0,1)$ o parâmetro de amortecimento. O PageRank satisfaz
+\begin{equation}
+\mathbf{r}=\alpha \mathbf{P}\mathbf{r} + (1-\alpha)\frac{\mathbf{e}}{N}.
+\end{equation}
+A solução é o autovetor estacionário de uma cadeia de Markov teleportada; a teleportação torna a matriz efetivamente primitiva, assegurando unicidade e positividade da solução pelo quadro de Perron--Frobenius. A complexidade prática por iteração é $O(m)$, e após $k$ iterações obtém-se custo $O(km)$. Diferentemente da \textit{betweenness}, PageRank troca exatidão geodésica por influência espectral, funcionando particularmente bem quando prestígio depende de ligações vindas de vértices já prestigiados~\cite{ref7}.
+
+A moral comparativa é clara. \textit{Degree} é barato porque é local. \textit{Closeness} e \textit{betweenness} são caros porque exigem resolver, explicitamente ou implicitamente, vastos conjuntos de caminhos mínimos. Deve-se notar que esse limite de complexidade não afeta apenas a \textit{betweenness}: a \textit{closeness} exata também custa $O(Nm)$ em grafos não ponderados, pois requer uma busca a partir de cada fonte. A \textit{betweenness} é destacada não por ter ordem assintótica estritamente maior nesse caso, mas por ser estruturalmente mais informativa: ela conta caminhos mínimos e captura intermediação de fluxo. Ainda assim, o limite de complexidade deve ser entendido como conjunto, pois a mesma barreira condicional sob a SETH foi estabelecida tanto para a \textit{betweenness centrality} de um vértice quanto para a \textit{minimum closeness centrality}~\cite{ref16}. PageRank, por sua vez, ganha escalabilidade porque relaxa a noção de mediação para uma dinâmica iterativa estacionária. Em outras palavras, a centralidade clássica já contém uma economia interna: riqueza semântica costuma ser paga em custo. Esse compromisso emerge de forma mais dura na \textit{betweenness}. Brandes tornou o problema tratável para redes moderadas, mas não o tornou barato. Mais precisamente, para o problema quadrático de computar a \textit{betweenness centrality} de um vértice (e, por consequência, de todos os vértices), Borassi, Crescenzi e Habib mostram que um algoritmo verdadeiramente subquadrático implicaria a falsidade da SETH~\cite{ref16}. Assim, a barreira de complexidade aqui não deve ser formulada como mera equivalência subcúbica com APSP/diâmetro; essa equivalência é o resultado de Abboud et al., enquanto a justificativa condicional sob SETH para \textit{betweenness} exata vem diretamente de Borassi, Crescenzi e Habib~\cite{ref16}. Isso cristaliza o limite de complexidade e explica por que a fronteira atual migra para aproximação, amostragem e garantias probabilísticas, em vez de insistir em exatidão universal.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparação de complexidade exata e aplicação típica das métricas de centralidade.}
+\label{tab:centralidade}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{L{1.4cm} L{2.6cm} L{2.0cm}}
+\toprule
+\textbf{Métrica} & \textbf{Complexidade exata} & \textbf{Melhor aplicação} \\
+\midrule
+Degree & $O(m)$ & triagem de \textit{hubs} \\
+Closeness & $O(Nm)$ não pond. & alcance e difusão \\
+Betweenness & $O(Nm)$ não pond.; $O(Nm+N^2\log N)$ pond. & pontes e gargalos \\
+PageRank & $O(km)$ & influência em grafos dirigidos \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Detecção de comunidades e linhagem de correções}
+
+Se centralidade pergunta ``quem importa?'', detecção de comunidades pergunta ``quais subconjuntos se mantêm coesos entre si e separados do restante?''. A resposta clássica começou com uma ideia elegante: se arestas de alta \textit{betweenness} conectam grupos distintos, removê-las deve revelar a estrutura mesoscópica da rede. O problema é que elegância conceitual não basta. A história dos algoritmos de comunidades é, acima de tudo, a história de correções sucessivas a defeitos mensuráveis. É por isso que a linhagem Girvan--Newman $\rightarrow$ Louvain $\rightarrow$ Leiden não deve ser lida como sucessão de modas, mas como encadeamento causal de respostas a falhas~\cite{ref3,ref4,ref5,ref8,ref9}.
+
+O conceito organizador dessa linhagem é a modularidade. Dada uma partição $\{c_i\}$ dos vértices, define-se
+\begin{equation}
+Q=\frac{1}{2m}\sum_{i,j}\left[A_{ij}-\frac{k_i k_j}{2m}\right]\delta(c_i,c_j),
+\end{equation}
+onde $A_{ij}$ é o peso da aresta entre $i$ e $j$, $k_i=\sum_j A_{ij}$ é o grau ponderado do vértice $i$, $m=\frac{1}{2}\sum_{i,j}A_{ij}$ é o peso total das arestas e $\delta(c_i,c_j)$ vale $1$ quando $i$ e $j$ pertencem à mesma comunidade e $0$ caso contrário. O termo $A_{ij}$ recompensa densidade interna observada; o termo $\frac{k_i k_j}{2m}$ subtrai a densidade esperada sob um modelo nulo configuracional. Assim, $Q$ quantifica quanto uma partição é mais ``interna'' do que o acaso preservando graus permitiria~\cite{ref3,ref8,ref10}.
+
+\textit{Girvan--Newman.} O algoritmo de Newman e Girvan remove iterativamente arestas com alta \textit{edge betweenness}, recalculando-a após cada remoção. A virtude é conceitual: a comunidade aparece como aquilo que sobrevive quando pontes são cortadas. A falha, porém, é imediata e mensurável: a recomputação reiterada de \textit{betweenness} empurra o custo para $O(m^2N)$, inviável para redes realmente grandes. A intuição sociológica é boa; a escalabilidade, não. Esse é o primeiro elo causal da linhagem: o método falha precisamente onde a ciência de redes mais cresce, isto é, em grafos massivos~\cite{ref3,ref6}.
+
+\textit{Louvain.} O método de Blondel et al. corrige o defeito de escala substituindo remoções globais por otimização gulosa de modularidade em duas fases: movimentos locais de vértices entre comunidades vizinhas e agregação da partição em um grafo condensado, repetindo o ciclo hierarquicamente. A consequência prática é decisiva: o algoritmo opera em redes com milhões de vértices e bilhões de arestas, exibindo desempenho quase linear em muitas instâncias e sendo frequentemente descrito, na prática, como da ordem de $O(N\log N)$, embora sem prova geral fechada para todos os casos. Essa mudança não é mero ganho de eficiência; ela altera a própria viabilidade empírica da área, deslocando a detecção de comunidades do regime ``\textit{toy}'' para o regime de larga escala~\cite{ref4}.
+
+Mas a correção de Louvain tem preço. Ao maximizar modularidade, o algoritmo herda o limite de resolução identificado por Fortunato e Barthélemy: comunidades com número de arestas internas da ordem de $\sqrt{2m}$ ou menor podem tornar-se invisíveis para o objetivo global, mesmo quando são estruturalmente bem definidas~\cite{ref9}. Em outras palavras, a falha não é só do algoritmo; está inscrita na função objetivo. Além disso, Traag, Waltman e van Eck mostraram que Louvain pode produzir comunidades arbitrariamente mal conectadas e até internamente desconexas: em sua análise, até 25\% das comunidades encontradas por Louvain podem ser mal conectadas e até 16\% desconectadas em certos cenários iterativos~\cite{ref5}. Essa é a segunda grande correção causal: um método que escalou bem revelou-se estruturalmente inconsistente em nível mesoscópico.
+
+\textit{Leiden.} O algoritmo de Leiden fecha a linhagem ao corrigir justamente esse defeito de conectividade. Sua estrutura inclui três fases: movimento local, refinamento da partição e agregação do grafo refinado. O refinamento é o passo decisivo, pois impede que comunidades artificialmente coladas progridam intactas para etapas posteriores. O resultado é duplo: comunidades bem conectadas são garantidas, e a qualidade da partição melhora. Empiricamente, Leiden é também mais rápido que Louvain, com vantagens particularmente fortes em redes grandes; no artigo original, o método aparece de 2 a 20 vezes mais rápido em várias redes empíricas e encontra partições de maior qualidade~\cite{ref5}. Assim, a linhagem causal se completa: Girvan--Newman falha por custo; Louvain corrige custo, mas sofre com resolução e conectividade; Leiden corrige conectividade e melhora qualidade sem sacrificar escala.
+
+\textit{Avaliação.} Quando há uma partição de referência $X$ e uma partição estimada $Y$, uma medida compacta de concordância é a informação mútua normalizada:
+\begin{equation}
+\mathrm{NMI}(X,Y)=\frac{2\,I(X;Y)}{H(X)+H(Y)},
+\end{equation}
+em que $I(X;Y)$ é a informação mútua entre as partições e $H(\cdot)$ é a entropia. Valores próximos de $1$ indicam forte acordo. Outra medida é o \textit{adjusted Rand index}:
+\begin{equation}
+\mathrm{ARI}= \frac{\sum_{ij}\binom{n_{ij}}{2}-\frac{\sum_i \binom{a_i}{2}\sum_j \binom{b_j}{2}}{\binom{N}{2}}} {\frac{1}{2}\left[\sum_i\binom{a_i}{2}+\sum_j\binom{b_j}{2}\right]-\frac{\sum_i \binom{a_i}{2}\sum_j \binom{b_j}{2}}{\binom{N}{2}}},
+\end{equation}
+onde $n_{ij}$ é a tabela de contingência entre comunidades de $X$ e $Y$, e $a_i$, $b_j$ são suas marginais. O NMI privilegia alinhamento informacional; o ARI corrige a concordância esperada ao acaso. Ambos são úteis porque a tese deste artigo não afirma que algoritmos posteriores são ``melhores'' em abstrato, mas que corrigem defeitos observáveis e, portanto, devem melhorar sob critérios comparáveis.
+
+\section{Configuração experimental}
+
+Para fornecer evidência empírica às afirmações sobre a linhagem de detecção de comunidades e sobre o custo de centralidade, conduziu-se um experimento reprodutível sobre a rede de co-autoria CA-GrQc (SNAP, arXiv General Relativity), tratada como grafo não dirigido. A análise de comunidades e de centralidade usa a maior componente conexa (4158 nós, 13422 arestas, de 354 componentes), com clustering médio 0,53 e cauda de grau compatível com lei de potência (expoente estimado por OLS, exploratório, $\gamma \approx 2{,}12$; ver Figura~\ref{fig:degree}).
+
+O protocolo segue rigor intermediário. Louvain e Leiden são heurísticas estocásticas; portanto, cada algoritmo foi executado com 20 sementes distintas (0 a 19) e todas as métricas são reportadas como média $\pm$ desvio-padrão (amostral, $\mathrm{ddof}=1$). Para que a comparação de tempo meça o algoritmo e não a linguagem de implementação, Louvain (\textit{multilevel}) e Leiden (objetivo de modularidade, iterado até convergência) foram executados na mesma biblioteca em C (python-igraph). Um \textit{seed} mestre fixo (42) controla o restante do pipeline (carregamento, amostragens, centralidade determinística). A auditoria de conectividade interna verifica, para cada comunidade, se o subgrafo induzido é conexo (\texttt{is\_connected}). A centralidade (degree, closeness, betweenness, PageRank) é determinística e foi medida uma única vez.
+
+\section{Resultados empíricos}
+
+A Tabela~\ref{tab:comunidades} resume a comparação Louvain \textit{vs} Leiden sobre as 20 sementes. Três leituras sustentam, com nuances, a tese da linhagem de correções.
+
+\begin{table*}[t]
+\centering
+\caption{Louvain \textit{vs} Leiden no CA-GrQc (maior componente), média $\pm$ desvio-padrão sobre 20 sementes. Tempo medido na mesma biblioteca em C (python-igraph), garantindo comparação justa.}
+\label{tab:comunidades}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{6pt}
+\footnotesize
+\begin{tabular}{L{2.2cm} C{2.6cm} C{2.6cm} C{2.8cm} C{2.8cm}}
+\toprule
+\textbf{Algoritmo} & \textbf{Modularidade $Q$} & \textbf{Nº comunidades} & \textbf{Comun.\ desconexas} & \textbf{Tempo (s)} \\
+\midrule
+Louvain & $0{,}8476 \pm 0{,}0006$ & $41{,}4 \pm 1{,}3$ & $0{,}05 \pm 0{,}22$ & $0{,}0075 \pm 0{,}0008$ \\
+Leiden  & $0{,}8538 \pm 0{,}0003$ & $44{,}4 \pm 1{,}5$ & $0{,}00 \pm 0{,}00$ & $0{,}0271 \pm 0{,}0077$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textit{A1 (escalabilidade).} Numa sub-rede de 300 nós, apenas a primeira divisão de Girvan-Newman custou $0{,}90$~s, contra $0{,}0009$~s da partição completa de Louvain em igraph, uma razão da ordem de $10^3$. No grafo completo, Girvan-Newman é inviável, ao passo que Louvain e Leiden particionam a maior componente em milissegundos. A afirmação de que Louvain escala onde Girvan-Newman não escala é fortemente corroborada.
+
+\textit{A2 (Louvain e desconexão).} A patologia de comunidades internamente desconexas é rara, porém real neste dataset: em uma das 20 sementes o Louvain produziu uma comunidade desconexa (média $0{,}05 \pm 0{,}22$ por execução). O resultado é metodologicamente relevante, pois uma execução única teria registrado zero e ocultado o efeito; foi o protocolo multi-semente que o expôs. Trata-se, portanto, de um indício fraco mas robusto a favor de A2, coerente com o caráter geral e dependente de rede descrito por Traag et al.
+
+\textit{A3 (correções de Leiden).} Leiden produziu modularidade estritamente maior em todas as sementes ($0{,}8538 \pm 0{,}0003$ \textit{vs} $0{,}8476 \pm 0{,}0006$; os intervalos não se sobrepõem, $\Delta \approx +0{,}006$) e zero comunidades desconexas em todas as execuções, eliminando a desconexão ocasional do Louvain por construção. A concordância entre as duas partições é alta (NMI $0{,}810 \pm 0{,}013$; ARI $0{,}628 \pm 0{,}029$), o que indica refinamento e não reorganização radical, em linha com a leitura de ``correção'' e não ``ruptura''. Quanto ao tempo, e este é um ponto de honestidade metodológica, a comparação justa na mesma biblioteca mostra que Leiden foi cerca de $3{,}6\times$ mais lento que Louvain ($0{,}0271$ \textit{vs} $0{,}0075$~s): nesta implementação e neste grafo, a vantagem de Leiden está na qualidade e na conectividade garantida, não na velocidade. A comparação anterior entre bibliotecas distintas (Python \textit{vs} C) sugeria o contrário e foi descartada por medir a linguagem, não o algoritmo.
+
+\textit{Eixo de centralidade.} O custo crescente das métricas mais informativas é nítido na maior componente: degree $0{,}0008$~s, PageRank $0{,}012$~s, closeness $6{,}36$~s e betweenness $25{,}67$~s. A razão betweenness/degree é da ordem de $3 \times 10^4$, ilustrando empiricamente por que a fronteira atual migra para aproximação e amostragem, conforme discutido na Seção sobre centralidade e limite de complexidade. A Figura~\ref{fig:comunidades} contrasta as distribuições de tamanho de comunidade dos dois algoritmos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/degree_distribution.png}
+\caption{Distribuição de grau (log-log) da maior componente do CA-GrQc, com ajuste OLS exploratório ($\gamma \approx 2{,}12$).}
+\label{fig:degree}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/community_sizes.png}
+\caption{Distribuição de tamanhos de comunidade, Louvain \textit{vs} Leiden (semente representativa).}
+\label{fig:comunidades}
+\end{figure*}
+
+\textit{Limitação.} Os achados referem-se a uma única rede empírica (CA-GrQc). Generalização exigiria múltiplas redes e benchmarks com comunidades plantadas conhecidas (por exemplo, LFR), que medem acurácia contra um \textit{ground-truth} em vez de mera concordância entre métodos. Esse é um passo de trabalho futuro.
+
+\section{Discussão}
+
+Os resultados anteriores permitem resolver a tese ao redor de três limites estruturais. O primeiro é o limite de resolução. A modularidade clássica comprime múltiplas escalas em um único escalar global e, por isso, perde contraste em comunidades pequenas ou hierarquias profundas. A resposta contemporânea é multiescala: variar o parâmetro de resolução, procurar hierarquias em vez de partições únicas e substituir a pergunta ``qual é a comunidade verdadeira?'' por ``em que escala a comunidade é estável e interpretável?''. Isso pode ser expresso por uma modularidade generalizada
+\begin{equation}
+Q_\gamma=\frac{1}{2m}\sum_{i,j}\left[A_{ij}-\gamma\frac{k_i k_j}{2m}\right]\delta(c_i,c_j),
+\end{equation}
+em que $\gamma>0$ controla a resolução. O ponto não é que $\gamma$ elimine todo o problema, mas que explicita a dependência de escala que o formalismo clássico escondia. A consequência epistemológica é importante: partições não são absolutas; são resoluções~\cite{ref5,ref8,ref9}.
+
+O segundo é o limite de complexidade. A computação exata de \textit{betweenness} por Brandes permanece cara, e a dureza condicional sob SETH torna pouco realista esperar uma revolução exata. Por isso, a pesquisa contemporânea desloca a pergunta: de ``como calcular exatamente?'' para ``como aproximar com erro controlado?''. Algoritmos de amostragem de caminhos mínimos já mostraram que é possível obter estimativas de alta qualidade com garantias probabilísticas uniformes para todos os vértices. A linha ABRA aprofunda esse movimento ao empregar amostragem progressiva, pseudodimensão e médias de Rademacher para reduzir o número de amostras necessárias sem perder controle estatístico~\cite{ref15}. Mais recentemente, a mesma lógica alcançou grafos temporais: o \textit{framework} MANTRA estende a aproximação de \textit{temporal betweenness} com garantias probabilísticas e limites de amostragem governados por quantidades temporais como diâmetro e comprimento médio de caminho. O fio comum é inequívoco: a resposta moderna ao limite de complexidade não é negar o gargalo, mas contorná-lo com inferência controlada~\cite{ref6,ref15}.
+
+O terceiro é o limite de dinamismo e atributos. Os métodos clássicos tratam a rede como objeto estático e, em geral, topologia pura. Isso é insuficiente quando vértices possuem atributos ricos, arestas mudam no tempo ou a própria comunidade precisa ser inferida de sinais latentes e não apenas da densidade estrutural. É nesse ponto que as GNNs entram não como substitutas mágicas do repertório clássico, mas como uma extensão diferenciável do mesmo problema. O \textit{survey} de Su et al. mostra que a detecção de comunidades com \textit{deep learning} se organizou em uma taxonomia própria e hoje cobre \textit{autoencoders}, GNNs, GANs e variantes híbridas~\cite{ref11}. Já Tsitsulin et al. mostram que a modularidade clássica pode ser convertida em objetivo diferenciável: o DMoN aprende agrupamentos otimizando um análogo neural da qualidade modular, o que aproxima diretamente a agenda clássica da aprendizagem profunda~\cite{ref12}. Em paralelo, o \textit{survey} de Wu et al. evidencia que GNNs são especialmente adequadas para dados relacionais não euclidianos com atributos~\cite{ref14}, e a linha pós-Leiden de Traag e Šubelj mostra que a fronteira também avança do outro lado, com heurísticas de propagação rápida de rótulos que chegam a ser centenas de vezes mais rápidas que LPA em larga escala~\cite{ref13}. A fronteira atual, portanto, bifurca-se em dois eixos complementares: aproximação teórica para suportar escala e objetivos aprendidos para suportar atributos e dinâmica.
+
+Retomando a questão de pesquisa, a resposta é direta. Métodos clássicos não ``resistem'' integralmente aos três limites. Eles resistem parcialmente, e justamente por isso continuam centrais. A análise estrutural contemporânea não abandona \textit{degree}, \textit{betweenness}, modularidade ou Leiden; ela os coloca dentro de um arcabouço mais honesto sobre seus alcances. O limite de resolução conduz a objetivos multiescala; o limite de complexidade conduz à aproximação por amostragem; o limite de dinamismo conduz a GNNs e \textit{clustering} profundo. A transição do clássico ao neural só faz sentido quando vista como resposta sequencial a falhas identificáveis, não como substituição total de um paradigma por outro.
+
+\section{Conclusão}
+
+Este artigo defendeu uma tese histórica e técnica: a evolução da análise estrutural de redes pode ser lida como resposta sucessiva a três limites fundamentais. Em centralidade, o obstáculo decisivo é a complexidade computacional, que culmina na \textit{betweenness} exata e força a migração para aproximação probabilística. Em detecção de comunidades, a linhagem Girvan--Newman $\rightarrow$ Louvain $\rightarrow$ Leiden mostra uma sequência de correções: primeiro a superação do custo proibitivo, depois a correção da conectividade e a melhora de qualidade, mas sem eliminar completamente o problema mais profundo da resolução. No regime contemporâneo, redes neurais em grafos expandem o problema para grafos com atributos, sinais latentes e dinâmica temporal, transformando objetivos clássicos, como modularidade, em funções diferenciáveis treináveis~\cite{ref3,ref4,ref5,ref6,ref7,ref9,ref11,ref12,ref13,ref14,ref15}.
+
+A resposta à questão formulada na introdução é, portanto, inequívoca: os métodos clássicos resistem como fundamento conceitual, mas não como solução universal. Eles permanecem indispensáveis para interpretar estrutura, formular objetivos e estabelecer critérios de avaliação; contudo, falham quando exigidos simultaneamente em alta resolução, larga escala e ambientes temporais ou atribuídos. A pesquisa atual supera esses limites não por negação do repertório clássico, mas por três movimentos complementares: multiescala para resolução, amostragem com garantias para complexidade e aprendizagem em grafos para dinamismo e atributos.
+
+Três direções de trabalho futuro parecem particularmente promissoras. A primeira é aproximar centralidade com arquiteturas neurais que preservem garantias estatísticas, unindo aprendibilidade e erro controlado. A segunda é construir detectores de comunidades para cenários \textit{streaming} e temporais, nos quais hierarquia, memória e atualização incremental sejam propriedades de primeira classe. A terceira é desenvolver teoria para \textit{deep graph clustering}: sem resultados de consistência, estabilidade e identificabilidade, a passagem do clássico ao neural arrisca trocar limites conhecidos por opacidade metodológica. Se a tese deste artigo estiver correta, o progresso real virá menos de ``novos modelos'' em abstrato e mais da capacidade de explicitar qual limite cada modelo de fato resolve.
+
+\vspace{0.4cm}
+\small
+\textbf{Conflito de interesses:} Os autores declaram não haver conflito de interesses.
+
+\textbf{Financiamento:} Esta pesquisa não recebeu financiamento externo.
+
+% -----------------------------
+% References
+% -----------------------------
+\balance
+\normalsize
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{ref1} A.-L. Barabási and R. Albert, ``Emergence of scaling in random networks,'' \textit{Science}, vol. 286, no. 5439, pp. 509--512, 1999, doi: 10.1126/science.286.5439.509.
+
+\bibitem{ref2} D. J. Watts and S. H. Strogatz, ``Collective dynamics of `small-world' networks,'' \textit{Nature}, vol. 393, no. 6684, pp. 440--442, 1998, doi: 10.1038/30918.
+
+\bibitem{ref3} M. E. J. Newman and M. Girvan, ``Finding and evaluating community structure in networks,'' \textit{Physical Review E}, vol. 69, no. 2, Art. no. 026113, 2004, doi: 10.1103/PhysRevE.69.026113.
+
+\bibitem{ref4} V. D. Blondel, J.-L. Guillaume, R. Lambiotte, and E. Lefebvre, ``Fast unfolding of communities in large networks,'' \textit{Journal of Statistical Mechanics: Theory and Experiment}, vol. 2008, no. 10, Art. no. P10008, 2008, doi: 10.1088/1742-5468/2008/10/P10008.
+
+\bibitem{ref5} V. A. Traag, L. Waltman, and N. J. van Eck, ``From Louvain to Leiden: Guaranteeing well-connected communities,'' \textit{Scientific Reports}, vol. 9, Art. no. 5233, 2019, doi: 10.1038/s41598-019-41695-z.
+
+\bibitem{ref6} U. Brandes, ``A faster algorithm for betweenness centrality,'' \textit{Journal of Mathematical Sociology}, vol. 25, no. 2, pp. 163--177, 2001, doi: 10.1080/0022250X.2001.9990249.
+
+\bibitem{ref7} S. Brin and L. Page, ``The anatomy of a large-scale hypertextual Web search engine,'' \textit{Computer Networks and ISDN Systems}, vol. 30, nos. 1--7, pp. 107--117, 1998, doi: 10.1016/S0169-7552(98)00110-X.
+
+\bibitem{ref8} S. Fortunato, ``Community detection in graphs,'' \textit{Physics Reports}, vol. 486, nos. 3--5, pp. 75--174, 2010, doi: 10.1016/j.physrep.2009.11.002.
+
+\bibitem{ref9} S. Fortunato and M. Barthélemy, ``Resolution limit in community detection,'' \textit{Proceedings of the National Academy of Sciences}, vol. 104, no. 1, pp. 36--41, 2007, doi: 10.1073/pnas.0605965104.
+
+\bibitem{ref10} M. E. J. Newman, \textit{Networks: An Introduction}. Oxford, U.K.: Oxford University Press, 2010.
+
+\bibitem{ref11} X. Su, S. Xue, F. Liu, J. Wu, J. Yang, C. Zhou, W. Hu, C. Paris, S. Nepal, D. Jin, Q. Z. Sheng, and P. S. Yu, ``A comprehensive survey on community detection with deep learning,'' \textit{IEEE Transactions on Neural Networks and Learning Systems}, vol. 35, no. 4, pp. 4682--4702, 2024, doi: 10.1109/TNNLS.2021.3137396.
+
+\bibitem{ref12} A. Tsitsulin, J. Palowitch, B. Perozzi, and E. Müller, ``Graph clustering with graph neural networks,'' \textit{Journal of Machine Learning Research}, vol. 24, no. 127, pp. 1--21, 2023.
+
+\bibitem{ref13} V. A. Traag and L. Šubelj, ``Large network community detection by fast label propagation,'' \textit{Scientific Reports}, vol. 13, Art. no. 2701, 2023, doi: 10.1038/s41598-023-29610-z.
+
+\bibitem{ref14} Z. Wu, S. Pan, F. Chen, G. Long, C. Zhang, and P. S. Yu, ``A comprehensive survey on graph neural networks,'' \textit{IEEE Transactions on Neural Networks and Learning Systems}, vol. 32, no. 1, pp. 4--24, 2021, doi: 10.1109/TNNLS.2020.2978386.
+
+\bibitem{ref15} M. Riondato and E. Upfal, ``ABRA: Approximating betweenness centrality in static and dynamic graphs with Rademacher averages,'' \textit{ACM Transactions on Knowledge Discovery from Data}, vol. 12, no. 5, Art. no. 61, 2018, doi: 10.1145/3208351.
+
+\bibitem{ref16} M. Borassi, P. Crescenzi, and M. Habib, ``Into the square: On the complexity of some quadratic-time solvable problems,'' \textit{Electronic Notes in Theoretical Computer Science}, vol. 322, pp. 51--67, 2016, doi: 10.1016/j.entcs.2016.03.005.
+
+\end{thebibliography}
+
+\end{document}

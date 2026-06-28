@@ -1,0 +1,2 @@
+comparacao,n_seeds,NMI_media,NMI_dp,ARI_media,ARI_dp
+Louvain_vs_Leiden (mesma seed),20,0.810259,0.013202,0.627545,0.029388

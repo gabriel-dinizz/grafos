@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dados (re-baixáveis via experiment.py)
+data/
+
+# Logs de execução
+experiment_run.log
+
+# LaTeX — artefatos de build
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.run.xml
+*-blx.bib

@@ -1,0 +1,3 @@
+algoritmo,Q_media,Q_dp,n_com_media,n_com_dp,n_desconexas_media,n_desconexas_dp,tempo_media,tempo_dp
+Louvain,0.847577,0.000605,41.35,1.308877,0.05,0.223607,0.007478,0.000763
+Leiden,0.853766,0.000262,44.35,1.460894,0.0,0.0,0.027089,0.007699
