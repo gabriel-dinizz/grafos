@@ -80,3 +80,14 @@ resumo). Saídas geradas:
 
 **Limitação:** os achados referem-se a uma única rede empírica (CA-GrQc).
 Generalização exigiria múltiplas redes e benchmarks com ground-truth (ex.: LFR).
+
+## Licença
+
+Licenciamento duplo:
+
+- **Código** (`experiment.py` e scripts): [MIT](LICENSE).
+- **Texto do artigo e figuras** (`main.tex`, `main.pdf`, `figures/`):
+  Creative Commons Atribuição 4.0 Internacional
+  ([CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+Em ambos os casos, basta citar o autor (Gabriel Diniz Cremel) ao reutilizar.
